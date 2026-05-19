@@ -1,0 +1,61 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-deal: var(--deal);
+  --color-deal-foreground: var(--deal-foreground);
+  --font-display: "Anton", "Impact", sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+}
+
+:root {
+  --background: oklch(0.04 0 0);
+  --foreground: oklch(0.98 0 0);
+  --card: oklch(0.09 0 0);
+  --card-foreground: oklch(0.98 0 0);
+  --primary: oklch(0.92 0.21 105);          /* electric yellow */
+  --primary-foreground: oklch(0.04 0 0);
+  --accent: oklch(0.65 0.27 27);            /* hot red */
+  --accent-foreground: oklch(0.98 0 0);
+  --deal: oklch(0.92 0.21 105);
+  --deal-foreground: oklch(0.04 0 0);
+  --muted: oklch(0.14 0 0);
+  --muted-foreground: oklch(0.65 0 0);
+  --border: oklch(0.20 0 0);
+  --radius: 0.25rem;
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-body);
+  }
+  h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.02em; }
+}
+
+@layer utilities {
+  .stripe-bg {
+    background-image: repeating-linear-gradient(
+      45deg,
+      var(--primary) 0 20px,
+      oklch(0.04 0 0) 20px 40px
+    );
+  }
+  .price-strike { text-decoration: line-through; text-decoration-thickness: 3px; }
+}
